@@ -30,7 +30,7 @@ Nach dem Login als `philippe` (`philippe_M346_1.pem`) wurden die KN01-Erweiterun
 ![Cloud-init Log Auszug](img/c2_log.png)
 
 ### C3
-Die Datei [`cloud-init-template.yaml`](cloud-init-kn01.yaml) ergänzt die C1-Konfiguration um:
+Die Datei [`cloud-init-template.yaml`](cloud-init-template.yaml) ergänzt die C1-Konfiguration um:
 * Zwei Keys unter `ssh_authorized_keys` (eigener Key + Key der Lehrperson).
 * `ssh_pwauth: false` und `disable_root: true` zur Härtung.
 * `package_update: true` für aktuelle Paketquellen.
