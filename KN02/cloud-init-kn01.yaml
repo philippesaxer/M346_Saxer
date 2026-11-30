@@ -1,0 +1,22 @@
+#cloud-config
+users: # Benutzer anlegen
+  - default
+  - name: philippe
+    groups: sudo
+    shell: /bin/bash
+    sudo: ALL=(ALL) NOPASSWD:ALL
+
+package_update: true
+
+packages: # Pakete installieren
+  - fastfetch
+  - tree
+  - htop
+
+write_files: # Datei mit eigenem Text erstellen
+  - path: /home/philippe/info.txt
+    content: |
+      Hallo
+
+runcmd: # Ordner per Befehl erstellen
+  - mkdir -p /home/philippe/projekte
