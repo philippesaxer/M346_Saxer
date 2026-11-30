@@ -5,6 +5,8 @@ users: # Benutzer anlegen
     groups: sudo
     shell: /bin/bash
     sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMKUne//GQA0QMmgNY3iZG+4APokzp8NGMEzC63E9UVr
 
 package_update: true
 
