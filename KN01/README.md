@@ -41,3 +41,41 @@ Ich habe jetzt eine Lösung gefunden. Ich habe es zuhause heruntergeladen.
 * **Vergleich der Backends (`hcs` und `virtualbox`):** Die beiden Backends reagieren unterschiedlich: Bei meinem `hcs`-Treiber (Typ 1) wird zu viel CPU direkt beim Start blockiert, während mehr RAM als vorhanden akzeptiert wird. Bei Lennis' VirtualBox (Typ 2) wird hingegen zu viel RAM sofort abgelehnt, und beim CPU-Test läuft die VM in einen Timeout.
 * **CPU-Overcommitment (Zeitscheiben):** Ein Hypervisor kann CPU-Kerne über Zeitscheiben zwischen mehreren VMs aufteilen, weil nicht jede VM ständig Volllast braucht. Einer einzelnen VM mehr Kerne zuzuweisen, als der PC physisch hat (`-c 20` bzw. `-c 18`), macht aber keinen Sinn und wird bei mir sofort blockiert bei VirtualBox hängt sich die VM dadurch beim Starten komplett auf.
 * **RAM-Overcommitment (Swap):** RAM lässt sich nicht in Zeitscheiben aufteilen. Bei `hcs` funktionieren die 24 GB trotzdem, weil die VM erst einmal nur so viel Speicher braucht, wie sie wirklich nutzt, und Windows den Rest über Swap (Auslagerungsdatei) auf die SSD schiebt. VirtualBox prüft dagegen schon vor dem Start, ob die 40 GB wirklich frei sind, und bricht ab, damit der Host-PC nicht abstürzt.
+
+## C
+
+### C1 
+
+Beim Start einer neuen VM über `cloud-init` werden Basis-Pakete, Begrüssungstext und Befehle automatisch während des Bootvorgangs ausgeführt.
+
+![Installierte Pakete in C1](img/c1_pakete.png)
+
+![Begrüssungstext in C1](img/c1_begruessung.png)
+
+![Cloud-init Log in C1](img/c1_log.png)
+
+**Hinweis zu Fehlerquellen:** Im Schulnetz kam es bei `apt-get update` teilweise zu Abbrüchen (`Exit code 100`) durch Netzwerk-/Proxy-Einschränkungen. Über einen Hotspot liess sich dies sauber abschliessen.
+
+### C2 
+
+Für C2 wurde die Konfiguration in der Datei [`cloud-init-kn01.yaml`](cloud-init-kn01.yaml) kommentiert umgesetzt und auf der Instanz `kn01v2` getestet:
+
+* **Benutzer:** Neuer Benutzer `philippe` mit `sudo`-Rechten und `/bin/bash`
+* **Pakete:** `fastfetch`, `tree` und `htop`
+* **Datei:** `/home/philippe/info.txt` mit eigenem Text
+* **Verzeichnis:** `/home/philippe/projekte` per `runcmd` angelegt
+
+![Nachweis C2 Konfiguration](img/c2_nachweis.png)
+
+## D
+
+### Zeitvergleich: Manuell vs Cloud Init
+
+| Kriterium / Szenario | Manuelle Einrichtung | Automatisiert mit `cloud-init` |
+| :--- | :--- | :--- |
+| **Aktive Arbeitszeit (1 VM)** | 39 Sekunden (manuelle Befehle) | ca. 5 Sekunden (1 Befehl) |
+| **Gesamtdauer Einrichtung / Start (1 VM)** | 39 Sekunden | 1 Minute 40 Sekunden |
+| **Fehleranfälligkeit** | Hoch (Tippfehler vergessene Schritte) | Sehr gering (identischer Ablauf) |
+
+### Fazit
+Bei einer einzelnen VM liegt die reine Gesamtlaufzeit mit `cloud-init` (1 Minute 40 Sekunden) durch den automatischen Paket Download während des Bootvorgangs leicht über den 39 Sekunden reiner Tippzeit in einer bereits laufenden VM. Wenn man jedoch mehr Befehle hat lohnt es sich wohl mehr mit Cloud Init zu arbeiten.
