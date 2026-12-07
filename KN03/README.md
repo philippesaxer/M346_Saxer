@@ -1,16 +1,16 @@
 # KN03 OpenTofu (Infrastructure as Code)
 
-Automatisierte Bereitstellung, Änderung, Wiederherstellung und Drift-Prüfung einer EC2-Instanz (`t3.micro`, Ubuntu 26.04) sowie einer Security Group (Ports 22 & 80) in `us-east-1` mit OpenTofu und `cloud-init`.
+Automatisierte Bereitstellung, Änderung, Wiederherstellung und Drift-Prüfung einer EC2-Instanz (`t3.micro`, Ubuntu 26.04) sowie einer Security Group (Ports 22 und 80) in `us-east-1` mit OpenTofu und `cloud-init`.
 
 ## Nachweise und Screenshots
 
 * **OpenTofu Installation (A1):**
   ![OpenTofu Version](img/tofuversion.png)
 
-* **Bereitstellung & Public IP (B1):**
+* **Bereitstellung und Public IP (B1):**
   ![tofu apply und Public IP](img/approved.png)
 
-* **SSH-Login & `cloud-init` (B1):**
+* **SSH-Login und `cloud-init` (B1):**
   ![SSH-Login und cloud-init](img/ssh.png)
 
 * **Update in-place bei Tag-Änderung (B2):**
