@@ -1,0 +1,4 @@
+# Kopieren nach terraform.tfvars und ausfüllen
+atlas_url      = "cluster0.xxxxx.mongodb.net"
+atlas_user     = "shop"
+atlas_password = "nur Buchstaben und Zahlen"
