@@ -1,0 +1,30 @@
+# Korrigierte Version von broken-playbook.yaml: Module statt shell
+- name: Webserver einrichten
+  hosts: web
+  become: true
+
+  tasks:
+    # Installiert nur, was fehlt
+    - name: Apache und PHP installieren
+      ansible.builtin.apt:
+        name:
+          - apache2
+          - php
+          - libapache2-mod-php
+        update_cache: true
+        cache_valid_time: 3600
+      notify: Apache neustarten
+
+    # Schreibt nur, wenn der Inhalt anders ist
+    - name: Info-Seite erstellen
+      ansible.builtin.copy:
+        content: "<?php phpinfo(); ?>\n"
+        dest: /var/www/html/info.php
+        mode: "0644"
+
+  # Neustart nur bei Änderungen
+  handlers:
+    - name: Apache neustarten
+      ansible.builtin.service:
+        name: apache2
+        state: restarted

@@ -1,0 +1,4 @@
+# Zentrale Variablen für beide Plays
+db_host: 172.31.101.20 # private IP der DB-Instanz
+db_user: admin
+db_password: KN06-Speicher-Lab-58 # nur für dieses Lab
